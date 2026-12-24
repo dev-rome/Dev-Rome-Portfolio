@@ -9,10 +9,12 @@ import {
   useReducedMotion,
   useSpring,
 } from "motion/react";
-import { projects } from "@/data/work";
+import { tabs } from "@/data/work";
 import { useCanHover } from "@/hooks/useMediaQuery";
 import Reveal from "@/components/Reveal";
 import { EASE } from "@/lib/motion";
+
+const projects = tabs[0].projects;
 
 export default function Work() {
   const reduce = useReducedMotion();
@@ -49,8 +51,8 @@ export default function Work() {
         >
           {projects.map((project, i) => (
             <a
-              key={project.idx}
-              href={project.url}
+              key={project.slug}
+              href={project.liveUrl ?? project.codeUrl}
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={interactive ? () => setActive(i) : undefined}
@@ -60,7 +62,7 @@ export default function Work() {
             >
               <div className="flex items-baseline gap-5">
                 <span className="hidden w-8 shrink-0 font-mono text-xs text-muted sm:block">
-                  {project.idx}
+                  {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
                   className={`font-serif leading-[1.05] text-[clamp(1.5rem,7vw,3.75rem)] transition-transform duration-500 ease-fluid motion-reduce:transition-none ${
@@ -74,7 +76,7 @@ export default function Work() {
                 </span>
               </div>
               <p className="max-w-2xl text-sm leading-relaxed text-muted sm:pl-13">
-                {project.description}
+                {project.summary}
               </p>
             </a>
           ))}
@@ -98,23 +100,16 @@ export default function Work() {
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.4, ease: EASE }}
               >
-                {projects[active].image ? (
-                  <Image
-                    src={projects[active].image!}
-                    alt=""
-                    fill
-                    sizes="320px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div
-                    className="absolute inset-0"
-                    style={{ background: projects[active].gradient }}
-                  />
-                )}
+                <Image
+                  src={projects[active].image.src}
+                  alt=""
+                  fill
+                  sizes="320px"
+                  className="object-cover"
+                />
                 <div className="absolute inset-0 flex items-end bg-linear-to-t from-black/85 via-black/35 to-transparent p-4">
                   <span className="font-mono text-2xs uppercase tracking-[0.14em] text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
-                    {projects[active].meta}
+                    {projects[active].stack.join(" · ")}
                   </span>
                 </div>
               </motion.div>
