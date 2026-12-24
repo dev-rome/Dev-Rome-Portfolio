@@ -33,9 +33,7 @@ export default function RootLayout({
     <html lang="en" className={`${instrument.variable} ${jetbrains.variable}`}>
       <body>
         <Cursor />
-        <SmoothScroll>
-          <main>{children}</main>
-        </SmoothScroll>
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

@@ -3,6 +3,7 @@ import Experience from "@/components/Experience";
 import Work from "@/components/Work";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import { site } from "@/data/site";
 
 export default function Home() {
   return (
@@ -10,19 +11,20 @@ export default function Home() {
       <Reveal>
         <header className="flex flex-col gap-2 border-b border-line py-6 font-mono text-xs tracking-wide text-muted sm:flex-row sm:items-center sm:justify-between">
           <span>
-            <b className="font-medium text-ink">Dev Rome </b> — Front-end
-            Engineer
+            <b className="font-medium text-ink">{site.name}</b> — {site.role}
           </span>
           <span className="flex items-center gap-2">
             <span className="size-1.75 rounded-full bg-accent" />
-            Open to opportunities
+            {site.status}
           </span>
-          <span>New York</span>
+          <span>{site.location}</span>
         </header>
       </Reveal>
-      <Hero />
-      <Experience />
-      <Work />
+      <main>
+        <Hero />
+        <Experience />
+        <Work />
+      </main>
       <Footer />
     </div>
   );

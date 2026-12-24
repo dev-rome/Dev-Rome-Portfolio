@@ -22,10 +22,12 @@ export default function Experience() {
           {items.map((item) => (
             <li
               key={item.role}
-              className="flex justify-between border-t border-line py-3.5 text-sm tracking-wide"
+              className="flex justify-between gap-6 border-t border-line py-3.5 text-sm tracking-wide"
             >
               <span>{item.role}</span>
-              <span className="text-muted">{item.years}</span>
+              <span className="shrink-0 whitespace-nowrap text-muted">
+                {item.years}
+              </span>
             </li>
           ))}
         </ul>

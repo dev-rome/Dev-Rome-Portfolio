@@ -17,7 +17,9 @@ export default function SmoothScroll({
   return (
     <>
       {children}
-      {canHover && !reduce && <ReactLenis root options={{ lerp: 0.1 }} />}
+      {canHover && !reduce && (
+        <ReactLenis root options={{ lerp: 0.1, anchors: true }} />
+      )}
     </>
   );
 }

@@ -2,7 +2,11 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import KineticHeading from "@/components/KineticHeading";
+import { site } from "@/data/site";
 import { EASE } from "@/lib/motion";
+
+const linkClass =
+  "border-b border-ink py-1 transition-colors duration-300 hover:border-accent hover:text-muted";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -32,11 +36,30 @@ export default function Hero() {
         data-animate
         className="mt-11 max-w-[52ch] font-mono text-sm leading-relaxed text-muted"
       >
-        I build products with attention to the details people feel — the
-        interactions, performance, and systems behind the interface. Frontend
-        Software Engineer working with React, Next.js, TypeScript, and modern
-        full-stack technologies.
+        I&rsquo;m a front-end engineer working in React, Next.js and TypeScript.
+        I care about the details people feel: interaction, performance and
+        accessibility.
       </motion.p>
+
+      <motion.div
+        {...fade(0.7)}
+        data-animate
+        className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm"
+      >
+        <a href="#work" className={linkClass}>
+          View work
+        </a>
+        {site.resume && (
+          <a
+            href={site.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClass}
+          >
+            Résumé
+          </a>
+        )}
+      </motion.div>
     </section>
   );
 }

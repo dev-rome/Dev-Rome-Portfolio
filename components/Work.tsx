@@ -32,6 +32,7 @@ export default function Work() {
 
   return (
     <section
+      id="work"
       className="py-12 sm:py-16"
       onMouseMove={interactive ? onMove : undefined}
     >
