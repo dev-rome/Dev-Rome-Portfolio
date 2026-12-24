@@ -76,6 +76,7 @@ export default function CursorPreview({
             <Image
               src={project.image.src}
               alt=""
+              loading="eager"
               fill
               sizes="288px"
               className="object-cover object-top-left"

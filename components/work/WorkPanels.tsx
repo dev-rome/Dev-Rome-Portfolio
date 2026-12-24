@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import ProjectGrid from "@/components/work/ProjectGrid";
 import ProjectRows from "@/components/work/ProjectRows";
 import WorkTabs from "@/components/work/WorkTabs";
@@ -12,6 +13,11 @@ type Props = {
 };
 
 export default function WorkPanels({ active, onChange }: Props) {
+  // Panels fade in once the visitor changes tab, but not on the first load.
+  const [initial] = useState(active);
+  const [hasChanged, setHasChanged] = useState(false);
+  if (!hasChanged && active !== initial) setHasChanged(true);
+
   return (
     <>
       <WorkTabs active={active} onChange={onChange} />
@@ -26,6 +32,7 @@ export default function WorkPanels({ active, onChange }: Props) {
             role="tabpanel"
             aria-labelledby={`tab-${tab.id}`}
             hidden={!isActive}
+            className={hasChanged ? "motion-safe:animate-rise" : undefined}
           >
             {tab.layout === "rows" ? (
               // A new key resets the rows, so a tab always opens on its first.

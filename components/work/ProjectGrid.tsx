@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 import ProjectLinks from "@/components/work/ProjectLinks";
 import type { Project } from "@/data/work";
 
@@ -19,13 +20,15 @@ export default function ProjectGrid({ projects, intro }: Props) {
         {projects.map((project) => (
           <li key={project.slug}>
             <div className="relative mb-4 aspect-8/5 overflow-hidden rounded-lg bg-line">
-              <Image
-                src={project.image.src}
-                alt={project.image.alt}
-                fill
-                sizes="(min-width: 1024px) 464px, (min-width: 640px) 45vw, 90vw"
-                className="object-cover"
-              />
+              <Reveal className="absolute inset-0" from={{ scale: 1.04 }}>
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 464px, (min-width: 640px) 45vw, 90vw"
+                  className="object-cover"
+                />
+              </Reveal>
             </div>
             <h3 className="font-serif text-2xl">{project.name}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">
