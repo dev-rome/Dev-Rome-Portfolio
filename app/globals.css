@@ -3,10 +3,10 @@
 @theme {
   --color-stone: #c4c3b8;
   --color-ink: #1a1916;
-  --color-muted: #56554c;
-  --color-faint: #a3a298;
+  --color-muted: #504f47;
+  --color-faint: #69685e;
   --color-line: #b0afa4;
-  --color-accent: #db4c44;
+  --color-accent: #bd352d;
 
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
 

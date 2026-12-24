@@ -7,9 +7,11 @@ import {
   useSpring,
   useReducedMotion,
 } from "motion/react";
+import { useCanHover } from "@/hooks/useMediaQuery";
 
 export default function Cursor() {
   const reduce = useReducedMotion();
+  const canHover = useCanHover();
   const [active, setActive] = useState(false);
 
   const x = useMotionValue(-100);
@@ -18,7 +20,7 @@ export default function Cursor() {
   const springY = useSpring(y, { stiffness: 350, damping: 30, mass: 0.5 });
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || !canHover) return;
     const root = document.documentElement;
     root.classList.add("has-custom-cursor");
 
@@ -45,7 +47,7 @@ export default function Cursor() {
       document.removeEventListener("mouseover", over);
       document.removeEventListener("mouseout", out);
     };
-  }, [reduce, x, y]);
+  }, [reduce, canHover, x, y]);
 
   return (
     <motion.div
@@ -53,14 +55,10 @@ export default function Cursor() {
       style={{ x: springX, y: springY }}
       className="custom-cursor pointer-events-none fixed left-0 top-0 z-9999"
     >
-      <motion.div
-        className="-translate-x-1/2 -translate-y-1/2 rounded-full"
-        animate={{
-          width: active ? 10 : 10,
-          height: active ? 10 : 10,
-          backgroundColor: active ? "#1a1916" : "#db4c44",
-        }}
-        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+      <div
+        className={`size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-300 ${
+          active ? "bg-ink" : "bg-accent"
+        }`}
       />
     </motion.div>
   );

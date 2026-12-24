@@ -2,8 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import KineticHeading from "@/components/KineticHeading";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 export default function Hero() {
   const reduce = useReducedMotion();

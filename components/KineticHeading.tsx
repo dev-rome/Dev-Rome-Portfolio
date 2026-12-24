@@ -2,13 +2,13 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { EASE } from "@/lib/motion";
 
 type Props = {
   text: string;
   className?: string;
 };
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 const STAGGER = 0.022;
 const BASE_DELAY = 0.1;
 
@@ -90,6 +90,7 @@ export default function KineticHeading({ text, className }: Props) {
     const onEnter = () => {
       if (hovering) return;
       hovering = true;
+      cancelAnimationFrame(raf);
       raf = requestAnimationFrame(tick);
     };
 

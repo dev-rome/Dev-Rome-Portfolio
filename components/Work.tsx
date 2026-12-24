@@ -12,8 +12,7 @@ import {
 import { projects } from "@/data/work";
 import { useCanHover } from "@/hooks/useMediaQuery";
 import Reveal from "@/components/Reveal";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 export default function Work() {
   const reduce = useReducedMotion();

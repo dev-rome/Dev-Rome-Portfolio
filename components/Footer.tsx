@@ -48,7 +48,7 @@ export default function Footer() {
         </div>
       </Reveal>
       <Reveal delay={0.16}>
-        <p className="mt-12 font-mono text-2xs tracking-wide text-faint">
+        <p className="mt-12 font-mono text-2xs tracking-wide text-muted">
           © 2026 Jerome Haynes
         </p>
       </Reveal>
