@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import Experience from "@/components/Experience";
-import Work from "@/components/Work";
+import WorkSection from "@/components/work/WorkSection";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { site } from "@/data/site";
@@ -23,7 +23,7 @@ export default function Home() {
       <main>
         <Hero />
         <Experience />
-        <Work />
+        <WorkSection />
       </main>
       <Footer />
     </div>

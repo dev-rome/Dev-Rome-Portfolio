@@ -294,3 +294,9 @@ export const tabs: Tab[] = [
     ],
   },
 ];
+
+/** Matches a `?tab=` value to a tab. Anything unknown opens Personal. */
+export function parseTab(value: string | null): TabId {
+  const id = value?.toLowerCase();
+  return tabs.find((tab) => tab.id === id)?.id ?? "personal";
+}

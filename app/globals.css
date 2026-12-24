@@ -59,6 +59,25 @@ html.lenis body {
   }
 }
 
+/* Without JavaScript the tabs and rows cannot be opened, so show every project.
+   This sits in the base layer to outrank Tailwind's own rule for [hidden]. */
+@layer base {
+  @media (scripting: none) {
+    [role="tablist"] {
+      display: none !important;
+    }
+
+    [role="tabpanel"][hidden] {
+      display: block !important;
+    }
+
+    [data-collapsed] {
+      visibility: visible !important;
+      grid-template-rows: 1fr !important;
+    }
+  }
+}
+
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .custom-cursor {
     display: none;
