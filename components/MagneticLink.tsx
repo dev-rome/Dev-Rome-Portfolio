@@ -58,19 +58,19 @@ export default function MagneticLink({ href, label, alt, external }: Props) {
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       style={{ x: sx, y: sy }}
-      className="group relative inline-block overflow-hidden rounded-full border border-line px-6 py-3 font-serif text-2xl text-ink transition-colors duration-300 hover:border-ink"
+      className="group relative inline-block overflow-hidden rounded-full border border-line px-6 py-3 font-serif text-2xl text-ink transition-colors duration-300 hover:border-ink focus-visible:border-ink"
     >
-      <span className="absolute inset-0 z-0 translate-y-full bg-ink transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)] group-hover:translate-y-0 motion-reduce:transition-none" />
+      <span className="absolute inset-0 z-0 translate-y-full bg-ink transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none" />
       <motion.span
         style={{ x: six, y: siy }}
         className="relative z-10 inline-block"
       >
         <span className="inline-block h-[1.25em] overflow-hidden align-bottom">
-          <span className="flex flex-col text-center transition-transform duration-500 ease-fluid group-hover:-translate-y-1/2 motion-reduce:transition-none">
+          <span className="flex flex-col text-center transition-transform duration-500 ease-fluid group-hover:-translate-y-1/2 group-focus-visible:-translate-y-1/2 motion-reduce:transition-none">
             <span className="whitespace-nowrap leading-tight">{label}</span>
             <span
               aria-hidden="true"
-              className="whitespace-nowrap leading-tight text-accent"
+              className="whitespace-nowrap leading-tight text-stone"
             >
               {alt}
             </span>

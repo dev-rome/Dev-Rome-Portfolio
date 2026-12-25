@@ -11,11 +11,15 @@ export default function SmoothScroll({
 }) {
   const reduce = useReducedMotion();
   const canHover = useCanHover();
-  if (reduce || !canHover) return <>{children}</>;
 
+  // Lenis sits beside the page, not around it: wrapping the page once hover
+  // support is known would remount it and restart the entrance animations.
   return (
-    <ReactLenis root options={{ lerp: 0.1 }}>
+    <>
       {children}
-    </ReactLenis>
+      {canHover && !reduce && (
+        <ReactLenis root options={{ lerp: 0.1, anchors: true }} />
+      )}
+    </>
   );
 }

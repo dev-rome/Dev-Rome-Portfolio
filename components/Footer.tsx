@@ -1,25 +1,19 @@
 import MagneticLink from "@/components/MagneticLink";
 import Reveal from "@/components/Reveal";
+import { site } from "@/data/site";
 
 const links = [
-  {
-    label: "GitHub",
-    alt: "@dev-rome",
-    href: "https://github.com/dev-rome",
-    external: true,
-  },
-  {
-    label: "LinkedIn",
-    alt: "connect",
-    href: "https://www.linkedin.com/in/jerome-haynes/",
-    external: true,
-  },
+  { label: "LinkedIn", alt: "connect", href: site.linkedin, external: true },
   {
     label: "Email",
     alt: "say hi",
-    href: "mailto:info.devrome@gmail.com",
+    href: `mailto:${site.email}`,
     external: false,
   },
+  ...(site.resume
+    ? [{ label: "Résumé", alt: "view PDF", href: site.resume, external: true }]
+    : []),
+  { label: "GitHub", alt: "@dev-rome", href: site.github, external: true },
 ];
 
 export default function Footer() {
@@ -30,8 +24,7 @@ export default function Footer() {
           Get in touch
         </p>
         <p className="mb-10 max-w-[30ch] font-serif leading-snug text-[clamp(1.125rem,3vw,1.625rem)]">
-          Have a project, or just want a little chat? I free up time for side
-          work.
+          Hiring for a front-end role? I&rsquo;d like to hear about it.
         </p>
       </Reveal>
       <Reveal delay={0.08}>
@@ -48,8 +41,11 @@ export default function Footer() {
         </div>
       </Reveal>
       <Reveal delay={0.16}>
-        <p className="mt-12 font-mono text-2xs tracking-wide text-faint">
-          © 2026 Jerome Haynes
+        <p className="mt-8 font-mono text-xs text-muted">
+          Also taking on select freelance work.
+        </p>
+        <p className="mt-12 font-mono text-2xs tracking-wide text-muted">
+          © {new Date().getFullYear()} {site.name}
         </p>
       </Reveal>
     </footer>
