@@ -64,7 +64,6 @@ data/
 hooks/
   useMediaQuery.ts       # hover and pointer detection
 lib/
-  holdInPlace.ts         # keeps a pressed row still while heights change
   motion.ts              # shared easing
   siteUrl.ts             # live address
 public/

@@ -1,42 +1,35 @@
 "use client";
 
 import Image from "next/image";
-import { useLenis } from "lenis/react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import CursorPreview from "@/components/work/CursorPreview";
 import ProjectLinks from "@/components/work/ProjectLinks";
 import type { Project } from "@/data/work";
-import { holdInPlace } from "@/lib/holdInPlace";
-
-/** Matches the duration-400 class on the row details. */
-const ROW_DURATION_MS = 400;
 
 export default function ProjectRows({ projects }: { projects: Project[] }) {
-  const [open, setOpen] = useState<string | null>(projects[0].slug);
+  const [openSlugs, setOpenSlugs] = useState([projects[0].slug]);
   const [hovered, setHovered] = useState<string | null>(null);
-  const stopHolding = useRef<(() => void) | null>(null);
-  const lenis = useLenis();
 
   // An open row already shows its screenshot, so only closed rows preview it.
   const previewed =
-    projects.find(({ slug }) => slug === hovered && slug !== open) ?? null;
+    projects.find(
+      ({ slug }) => slug === hovered && !openSlugs.includes(slug),
+    ) ?? null;
 
-  useEffect(() => () => stopHolding.current?.(), []);
-
-  // Closing a row above the pressed one would push it off a phone screen, so
-  // it holds its place while the heights change.
-  const toggle = (button: HTMLButtonElement, slug: string) => {
-    stopHolding.current?.();
-    lenis?.scrollTo(window.scrollY, { immediate: true });
-    stopHolding.current = holdInPlace(button, ROW_DURATION_MS + 50);
-    setOpen(slug === open ? null : slug);
-  };
+  // Rows open on their own. Closing the others would move the pressed row, and
+  // scrolling to make up for that makes the page jump on phones.
+  const toggle = (slug: string) =>
+    setOpenSlugs((slugs) =>
+      slugs.includes(slug)
+        ? slugs.filter((other) => other !== slug)
+        : [...slugs, slug],
+    );
 
   return (
     <>
-      <ul className="[overflow-anchor:none]">
+      <ul>
         {projects.map((project, i) => {
-          const isOpen = project.slug === open;
+          const isOpen = openSlugs.includes(project.slug);
           const isPreviewed = project === previewed;
 
           return (
@@ -48,7 +41,7 @@ export default function ProjectRows({ projects }: { projects: Project[] }) {
                   data-cursor={isOpen ? undefined : "view"}
                   aria-expanded={isOpen}
                   aria-controls={`${project.slug}-details`}
-                  onClick={(event) => toggle(event.currentTarget, project.slug)}
+                  onClick={() => toggle(project.slug)}
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") setHovered(project.slug);
                   }}

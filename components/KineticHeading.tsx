@@ -147,7 +147,9 @@ export default function KineticHeading({ text, className }: Props) {
                   }}
                   className="inline-block align-bottom"
                 >
-                  <span className="inline-block overflow-hidden align-bottom">
+                  {/* The padding leaves room for letters wider than their own
+                      space, such as "f", which the overflow would clip. */}
+                  <span className="-mx-[0.1em] inline-block overflow-hidden px-[0.1em] align-bottom">
                     <motion.span
                       data-animate
                       className={
