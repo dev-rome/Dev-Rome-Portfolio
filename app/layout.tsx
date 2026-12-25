@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
+import { site } from "@/data/site";
+import { siteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const instrument = Instrument_Serif({
@@ -18,10 +20,22 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const title = `${site.name} — ${site.role}`;
+const description =
+  "Front-end engineer in New York working in React, Next.js and TypeScript. Open to full-time roles.";
+
 export const metadata: Metadata = {
-  title: "Rome — Frontend Engineer",
-  description:
-    "Frontend engineer crafting fast, accessible, and engaging web experiences with Next.js, TypeScript, and modern animation.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

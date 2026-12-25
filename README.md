@@ -1,13 +1,14 @@
 # Jerome Haynes — Portfolio
 
-My personal portfolio — a single page, hand-built with custom motion.
+My personal portfolio: a single page, hand-built with custom motion.
 
 ## Features
 
 - **Kinetic heading** — the headline assembles letter-by-letter on load and leans toward the cursor as you move across it.
-- **Custom cursor** — a spring-following dot that grows over interactive elements.
+- **Tabbed work section** — Personal and Shopify projects open as expandable rows, and GreatFrontEnd challenges sit in a compact grid. Each tab has its own link, such as `/?tab=shopify#work`.
+- **Custom cursor** — a spring-following dot that darkens over links and grows into a "View" label over closed project rows.
 - **Magnetic footer links** — pull toward the cursor, with an ink-fill sweep and a roll-up label swap on hover.
-- **Cursor-trailing work previews** — hovering a project reveals a screenshot that drifts after the pointer with inertia.
+- **Cursor-trailing work previews** — hovering a closed project row reveals a screenshot that drifts after the pointer with inertia.
 - **Smooth scroll** — eased, weighted scrolling via Lenis.
 - **Accessible & adaptive** — full `prefers-reduced-motion` support, visible keyboard focus states, and touch-aware behavior: pointer effects and smooth scroll are desktop-only, while entrance animations run everywhere.
 
@@ -22,8 +23,8 @@ My personal portfolio — a single page, hand-built with custom motion.
 ## Getting started
 
 ```bash
-git clone https://github.com/dev-rome/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/dev-rome/Dev-Rome-Portfolio.git
+cd Dev-Rome-Portfolio
 npm install
 npm run dev
 ```
@@ -40,31 +41,50 @@ npm run start
 ## Project structure
 
 ```
-src/
-  app/
-    layout.tsx         # fonts, metadata, providers
-    page.tsx           # page composition + top bar
-    globals.css        # design tokens, base styles, Lenis + cursor CSS
-  components/
-    SmoothScroll.tsx   # Lenis provider (desktop only)
-    Cursor.tsx         # custom spring cursor
-    Hero.tsx
-    KineticHeading.tsx # split-letter reveal + cursor lean
-    Experience.tsx
-    Work.tsx           # work list + cursor-trailing preview
-    MagneticLink.tsx   # magnetic + ink-fill + roll-up label
-    Footer.tsx
-  data/
-    work.ts            # project list
-  hooks/
-    useMediaQuery.ts   # hover/pointer detection
+app/
+  layout.tsx             # fonts, metadata, cursor and smooth scroll
+  page.tsx               # page composition and structured data
+  globals.css            # design tokens, base styles, motion fallbacks
+  opengraph-image.tsx    # preview image for shared links
+  not-found.tsx          # 404 page
+  robots.ts, sitemap.ts  # search engine files
+assets/
+  fonts/                 # font files used by the preview image
+components/
+  Hero.tsx, Experience.tsx, Footer.tsx
+  KineticHeading.tsx     # letter-by-letter headline that leans to the cursor
+  Reveal.tsx             # fade-in as content enters the screen
+  Cursor.tsx             # custom cursor
+  MagneticLink.tsx       # footer link effect
+  SmoothScroll.tsx       # Lenis, desktop only
+  work/                  # tabs, project rows, grid and hover preview
+data/
+  site.ts                # name, role, status and contact links
+  work.ts                # tabs and projects
+hooks/
+  useMediaQuery.ts       # hover and pointer detection
+lib/
+  holdInPlace.ts         # keeps a pressed row still while heights change
+  motion.ts              # shared easing
+  siteUrl.ts             # live address
 public/
-  work/                # project screenshots
+  images/                # project screenshots
 ```
+
+## Adding a project
+
+1. Save a 1440 × 900 screenshot as `public/images/<slug>.jpg`, ideally under 400 KB.
+2. Add an entry to the right tab in `data/work.ts`. Describe the screenshot in `alt`, and include only the links that exist.
+
+Row numbers and tab counts update on their own.
+
+## Site address
+
+Shared links and search files need the live address. Netlify provides it through the `URL` variable, which follows the primary domain in the site's settings. Elsewhere, set `URL` before building.
 
 ## Accessibility & motion
 
-Every animation respects `prefers-reduced-motion`: the smooth scroll is disabled, the cursor and previews are hidden, and the headline appears instantly without the reveal. On touch devices, pointer-driven effects are skipped in favor of native scrolling and tapable links.
+Every animation respects `prefers-reduced-motion`: smooth scroll, the custom cursor and hover previews are turned off, and everything else changes instantly. On touch devices, pointer-driven effects are skipped in favor of native scrolling and tappable rows. The tabs and rows work fully by keyboard, and every project stays readable without JavaScript.
 
 ## License
 
