@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme {
   --color-stone: #c4c3b8;
@@ -42,23 +43,6 @@
   }
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
 /* The server sends entrance animations in their hidden starting state. Show the
    content at once when it will not animate: no JavaScript, or reduced motion. */
 @media (scripting: none), (prefers-reduced-motion: reduce) {
@@ -92,15 +76,8 @@ html.lenis body {
   }
 }
 
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .custom-cursor {
-    display: none;
-  }
-}
-
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none;
-  }
+/* Cursor.tsx adds this class only while its own cursor is on screen. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none;
 }

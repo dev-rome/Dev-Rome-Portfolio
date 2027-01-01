@@ -52,7 +52,7 @@ assets/
   fonts/                 # font files used by the preview image
 components/
   Hero.tsx, Experience.tsx, Footer.tsx
-  KineticHeading.tsx     # letter-by-letter headline that leans to the cursor
+  KineticHeading.tsx     # letter-by-letter headline
   Reveal.tsx             # fade-in as content enters the screen
   Cursor.tsx             # custom cursor
   MagneticLink.tsx       # footer link effect
@@ -60,9 +60,11 @@ components/
   work/                  # tabs, project rows, grid and hover preview
 data/
   site.ts                # name, role, status and contact links
+  experience.ts          # past roles
   work.ts                # tabs and projects
 hooks/
-  useMediaQuery.ts       # hover and pointer detection
+  useHoverEffects.ts     # true with a mouse and without reduced motion
+  useLetterLean.ts       # headline letters that lean to the cursor
 lib/
   motion.ts              # shared easing
   siteUrl.ts             # live address

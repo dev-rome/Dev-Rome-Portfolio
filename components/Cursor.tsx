@@ -1,13 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useReducedMotion,
-} from "motion/react";
-import { useCanHover } from "@/hooks/useMediaQuery";
+import { motion, useMotionValue, useSpring } from "motion/react";
+import { useHoverEffects } from "@/hooks/useHoverEffects";
 
 type Mode = "default" | "link" | "view";
 
@@ -18,8 +13,7 @@ const MODE_CLASSES: Record<Mode, string> = {
 };
 
 export default function Cursor() {
-  const reduce = useReducedMotion();
-  const canHover = useCanHover();
+  const enabled = useHoverEffects();
   const [mode, setMode] = useState<Mode>("default");
 
   const x = useMotionValue(-100);
@@ -28,7 +22,7 @@ export default function Cursor() {
   const springY = useSpring(y, { stiffness: 350, damping: 30, mass: 0.5 });
 
   useEffect(() => {
-    if (reduce || !canHover) return;
+    if (!enabled) return;
     const root = document.documentElement;
     root.classList.add("has-custom-cursor");
 
@@ -59,13 +53,15 @@ export default function Cursor() {
       document.removeEventListener("mouseover", over);
       document.removeEventListener("click", click);
     };
-  }, [reduce, canHover, x, y]);
+  }, [enabled, x, y]);
+
+  if (!enabled) return null;
 
   return (
     <motion.div
       aria-hidden
       style={{ x: springX, y: springY }}
-      className="custom-cursor pointer-events-none fixed left-0 top-0 z-9999"
+      className="pointer-events-none fixed left-0 top-0 z-9999"
     >
       <div
         className={`grid -translate-x-1/2 -translate-y-1/2 place-items-center overflow-hidden rounded-full transition-[width,height,background-color] duration-300 ease-fluid ${MODE_CLASSES[mode]}`}

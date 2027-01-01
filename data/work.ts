@@ -7,7 +7,6 @@ export type Project = {
   summary: string;
   stack: string[];
   image: { src: string; alt: string };
-  video?: string;
   liveUrl?: string;
   codeUrl?: string;
   caseStudyUrl?: string;
@@ -15,7 +14,7 @@ export type Project = {
 
 export type TabId = "personal" | "shopify" | "challenges";
 
-export type Tab = {
+type Tab = {
   id: TabId;
   label: string;
   layout: "rows" | "grid";

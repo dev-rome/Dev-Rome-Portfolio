@@ -21,7 +21,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-8 border-b border-ink py-1 text-sm transition-colors duration-300 hover:border-accent hover:text-muted"
+        className="mt-8 border-b border-ink py-1 text-sm transition-colors duration-300 hover:border-accent hover:text-muted motion-reduce:transition-none"
       >
         Go to the home page
       </Link>
