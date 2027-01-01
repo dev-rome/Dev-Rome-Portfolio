@@ -31,6 +31,11 @@ export default function ProjectGrid({ projects, intro }: Props) {
               </Reveal>
             </div>
             <h3 className="font-serif text-2xl">{project.name}</h3>
+            {project.label && (
+              <p className="mt-1 text-2xs tracking-wider text-muted uppercase">
+                {project.label}
+              </p>
+            )}
             <p className="mt-2 text-sm leading-relaxed text-muted">
               {project.summary}
             </p>

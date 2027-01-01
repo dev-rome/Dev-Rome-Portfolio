@@ -2,7 +2,7 @@ export type Project = {
   slug: string;
   name: string;
   year: string;
-  /** Says what kind of work this is, such as a concept or a challenge. */
+  /** Says what kind of work this is, or which site set the challenge. */
   label?: string;
   summary: string;
   stack: string[];
@@ -13,7 +13,7 @@ export type Project = {
   caseStudyUrl?: string;
 };
 
-export type TabId = "personal" | "shopify" | "greatfrontend";
+export type TabId = "personal" | "shopify" | "challenges";
 
 export type Tab = {
   id: TabId;
@@ -225,17 +225,17 @@ export const tabs: Tab[] = [
     ],
   },
   {
-    id: "greatfrontend",
-    label: "GreatFrontEnd",
+    id: "challenges",
+    label: "Challenges",
     layout: "grid",
     intro:
-      "Front-end challenges from GreatFrontEnd. The designs were provided, and I built each one from scratch.",
+      "Front-end challenges where the design was provided and I built it from scratch.",
     projects: [
       {
         slug: "button-component",
         name: "Button Component",
         year: "2026",
-        label: "Challenge",
+        label: "GreatFrontEnd",
         summary:
           "A button system with six styles and four sizes, including text, icon and icon-only versions.",
         stack: ["HTML", "CSS"],
@@ -250,7 +250,7 @@ export const tabs: Tab[] = [
         slug: "profile-card",
         name: "Profile Card",
         year: "2026",
-        label: "Challenge",
+        label: "GreatFrontEnd",
         summary:
           "A responsive profile card with a short bio, contact button and social links.",
         stack: ["HTML", "CSS"],
@@ -265,7 +265,7 @@ export const tabs: Tab[] = [
         slug: "blog-card",
         name: "Blog Card",
         year: "2026",
-        label: "Challenge",
+        label: "GreatFrontEnd",
         summary:
           "A responsive article card with link text that makes sense to screen reader users.",
         stack: ["HTML", "CSS"],
@@ -280,7 +280,7 @@ export const tabs: Tab[] = [
         slug: "testimonial-card",
         name: "Testimonial Card",
         year: "2026",
-        label: "Challenge",
+        label: "GreatFrontEnd",
         summary:
           "A responsive testimonial card, styled with reusable design tokens.",
         stack: ["HTML", "CSS"],
@@ -298,5 +298,7 @@ export const tabs: Tab[] = [
 /** Matches a `?tab=` value to a tab. Anything unknown opens Personal. */
 export function parseTab(value: string | null): TabId {
   const id = value?.toLowerCase();
+  // The Challenges tab's old name, so links shared before the change still work.
+  if (id === "greatfrontend") return "challenges";
   return tabs.find((tab) => tab.id === id)?.id ?? "personal";
 }
