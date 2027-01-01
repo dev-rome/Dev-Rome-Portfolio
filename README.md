@@ -5,7 +5,7 @@ My personal portfolio: a single page, hand-built with custom motion.
 ## Features
 
 - **Kinetic heading** — the headline assembles letter-by-letter on load and leans toward the cursor as you move across it.
-- **Tabbed work section** — Personal and Shopify projects open as expandable rows, and GreatFrontEnd challenges sit in a compact grid. Each tab has its own link, such as `/?tab=shopify#work`.
+- **Tabbed work section** — Personal and Shopify projects open as expandable rows, and front-end challenges sit in a compact grid. Each tab has its own link, such as `/?tab=shopify#work`.
 - **Custom cursor** — a spring-following dot that darkens over links and grows into a "View" label over closed project rows.
 - **Magnetic footer links** — pull toward the cursor, with an ink-fill sweep and a roll-up label swap on hover.
 - **Cursor-trailing work previews** — hovering a closed project row reveals a screenshot that drifts after the pointer with inertia.
