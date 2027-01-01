@@ -32,7 +32,7 @@ export default function Home() {
         }}
       />
       <Reveal>
-        <header className="flex flex-col gap-2 border-b border-line py-6 font-mono text-xs tracking-wide text-muted sm:flex-row sm:items-center sm:justify-between">
+        <header className="flex flex-col gap-2 border-b border-line py-6 text-xs tracking-wide text-muted sm:flex-row sm:items-center sm:justify-between">
           <span>
             <b className="font-medium text-ink">{site.name}</b> — {site.role}
           </span>

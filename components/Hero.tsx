@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 import { EASE } from "@/lib/motion";
 
 const linkClass =
-  "border-b border-ink py-1 transition-colors duration-300 hover:border-accent hover:text-muted";
+  "border-b border-ink py-1 transition-colors duration-300 hover:border-accent hover:text-muted motion-reduce:transition-none";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -21,7 +21,7 @@ export default function Hero() {
       <motion.p
         {...fade(0)}
         data-animate
-        className="mb-7 font-mono text-xs uppercase tracking-[0.2em] text-muted"
+        className="mb-7 text-xs uppercase tracking-[0.2em] text-muted"
       >
         Hello — I&rsquo;m Rome
       </motion.p>
@@ -34,7 +34,7 @@ export default function Hero() {
       <motion.p
         {...fade(0.6)}
         data-animate
-        className="mt-11 max-w-[52ch] font-mono text-sm leading-relaxed text-muted"
+        className="mt-11 max-w-[52ch] text-sm leading-relaxed text-muted"
       >
         I&rsquo;m a front-end engineer working in React, Next.js and TypeScript.
         I care about the details people feel: interaction, performance and
@@ -44,7 +44,7 @@ export default function Hero() {
       <motion.div
         {...fade(0.7)}
         data-animate
-        className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm"
+        className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm"
       >
         <a href="#work" className={linkClass}>
           View work
@@ -57,6 +57,7 @@ export default function Hero() {
             className={linkClass}
           >
             Résumé
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         )}
       </motion.div>

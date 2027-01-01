@@ -7,10 +7,9 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "motion/react";
-import { useCanHover } from "@/hooks/useMediaQuery";
+import { useHoverEffects } from "@/hooks/useHoverEffects";
 import { EASE } from "@/lib/motion";
 import type { Project } from "@/data/work";
 
@@ -21,9 +20,7 @@ export default function CursorPreview({
 }: {
   project: Project | null;
 }) {
-  const reduce = useReducedMotion();
-  const canHover = useCanHover();
-  const enabled = canHover && !reduce;
+  const enabled = useHoverEffects();
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);

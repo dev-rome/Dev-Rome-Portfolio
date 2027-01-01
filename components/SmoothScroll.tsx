@@ -1,25 +1,21 @@
 "use client";
 
 import { ReactLenis } from "lenis/react";
-import { useReducedMotion } from "motion/react";
-import { useCanHover } from "@/hooks/useMediaQuery";
+import { useHoverEffects } from "@/hooks/useHoverEffects";
 
 export default function SmoothScroll({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const reduce = useReducedMotion();
-  const canHover = useCanHover();
+  const enabled = useHoverEffects();
 
   // Lenis sits beside the page, not around it: wrapping the page once hover
   // support is known would remount it and restart the entrance animations.
   return (
     <>
       {children}
-      {canHover && !reduce && (
-        <ReactLenis root options={{ lerp: 0.1, anchors: true }} />
-      )}
+      {enabled && <ReactLenis root options={{ lerp: 0.1, anchors: true }} />}
     </>
   );
 }
